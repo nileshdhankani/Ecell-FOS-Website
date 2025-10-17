@@ -1,0 +1,856 @@
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap');
+
+/* --- CSS Variables (Color Palette) --- */
+:root {
+    --dark-navy: #0a192f;
+    --light-navy: #112240;
+    --lightest-navy: #233554;
+    --slate: #8892b0;
+    --light-slate: #a8b2d1;
+    --lightest-slate: #ccd6f6;
+    --white: #e6f1ff;
+    --electric-blue: #64ffda;
+}
+
+/* --- General Setup & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--dark-navy);
+    color: var(--slate);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--lightest-slate);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 20px;
+}
+
+a {
+    color: var(--electric-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--white);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* --- Header & Navigation --- */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background-color: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lightest-navy);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--electric-blue);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: var(--light-slate);
+    font-weight: 600;
+    padding: 5px;
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+    color: var(--electric-blue);
+}
+
+/* --- Hero Section (Homepage) --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--light-slate);
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    background: transparent;
+    border: 1px solid var(--electric-blue);
+    color: var(--electric-blue);
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: rgba(100, 255, 218, 0.1);
+}
+
+/* --- Particles.js Background --- */
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+
+/* --- Content Sections --- */
+.content-section {
+    padding: 80px 0;
+}
+.content-section-dark {
+    padding: 80px 0;
+    background-color: var(--light-navy);
+}
+
+/* --- Cards --- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--lightest-navy);
+    padding: 25px;
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    color: var(--white);
+}
+
+.card-meta {
+    font-size: 0.8rem;
+    color: var(--slate);
+    margin-bottom: 15px;
+}
+
+.card-link {
+    font-weight: 700;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.view-all-button {
+    display: block;
+    text-align: center;
+    margin: 40px auto 0;
+    width: fit-content;
+    padding: 10px 20px;
+    border: 1px solid var(--electric-blue);
+    border-radius: 5px;
+}
+
+/* --- Page Specific Styles --- */
+.page-main {
+    padding-top: 70px; /* Offset for fixed header */
+}
+
+.page-header {
+    background: var(--light-navy);
+    text-align: center;
+    padding: 60px 0;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    color: var(--light-slate);
+}
+
+/* --- Blog Post Styles --- */
+.blog-post {
+    padding: 40px 0;
+    max-width: 800px;
+}
+
+.blog-post h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.post-meta {
+    color: var(--slate);
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.post-image {
+    width: 90%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.blog-post h2 {
+    margin-top: 40px;
+    font-size: 1.8rem;
+}
+
+.back-to-blog {
+    display: inline-block;
+    margin-top: 40px;
+    font-weight: 700;
+}
+
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lightest-navy);
+    /* background-color: var(--light-navy); */
+    /* border-top: 1px solid var(--lightest-navy); */
+    font-size: 0.9rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    nav ul {
+        display: none; /* Simple hiding for mobile, can be replaced with hamburger menu JS */
+    }
+}
+
+/* --- Additions for About & Events Pages --- */
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+/* Team Card Styles */
+.team-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.team-card-container.core-team {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.team-card {
+    background: var(--light-navy);
+    padding: 30px;
+    border-radius: 5px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.content-section-dark .team-card {
+    background: var(--dark-navy);
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--electric-blue);
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+.team-title {
+    color: var(--electric-blue);
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.team-bio {
+    font-size: 0.9rem;
+    color: var(--slate);
+    margin-bottom: 20px;
+}
+
+.social-link {
+    font-size: 1.5rem;
+    color: var(--light-slate);
+}
+
+.social-link:hover {
+    color: var(--electric-blue);
+}
+
+/* Members List */
+.members-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.members-list span {
+    background-color: var(--light-navy);
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: var(--light-slate);
+    font-weight: 600;
+}
+
+/* Event Card Specifics */
+.event-card .card-image {
+    width: 100%;
+    height: auto;
+    border-radius: 5px 5px 0 0;
+    margin-bottom: 20px;
+}
+
+.event-card {
+    padding: 0;
+}
+
+.event-card .card-content {
+    padding: 0 25px 25px 25px;
+}
+
+/* --- Add this to the BOTTOM of your style.css file --- */
+
+/* --- Responsive Design & Mobile Menu --- */
+
+/* 1. Style the hamburger icon itself */
+.hamburger-menu {
+    display: none; /* Hidden by default on desktop */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 10; /* Ensure it's on top */
+}
+
+.hamburger-menu .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--electric-blue);
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out; /* Add smooth transition for animation */
+}
+
+/* 2. Animate the hamburger to a cross (X) when active */
+.hamburger-menu.active .bar:nth-child(2) {
+    opacity: 0; /* Middle bar fades out */
+}
+
+.hamburger-menu.active .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg); /* Top bar moves down and rotates */
+}
+
+.hamburger-menu.active .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg); /* Bottom bar moves up and rotates */
+}
+
+/* 3. Style the slide-out mobile navigation panel */
+.mobile-nav {
+    position: fixed;
+    top: 0; /* Start from the very top */
+    right: 0; /* Align to the right side of the screen */
+    width: 70%; /* NEW: Only take up 70% of the screen width */
+    max-width: 300px; /* Set a maximum width for larger tablets */
+    height: 100vh; /* Full screen height */
+    background-color: var(--light-navy);
+    box-shadow: -10px 0px 30px -15px rgba(2, 12, 27, 0.7); /* Add a subtle shadow */
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(100%); /* NEW: Start hidden off-screen to the right */
+    transition: transform 0.3s ease-in-out;
+}
+
+/* 4. The "active" class will slide the menu into view */
+.mobile-nav.active {
+    transform: translateX(0);
+}
+
+.mobile-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%; /* Make list take full width of the panel */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center text horizontally */
+    gap: 30px;
+}
+
+.mobile-nav ul li a {
+    color: var(--lightest-slate);
+    font-size: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    padding: 10px 20px; /* Add some padding for easier clicking */
+}
+
+.mobile-nav ul li a:hover {
+    color: var(--electric-blue);
+}
+
+/* 5. The Media Query: This is the trigger */
+@media (max-width: 768px) {
+    .desktop-nav {
+        display: none; /* Hide the original desktop menu */
+    }
+
+    .hamburger-menu {
+        display: flex; /* Show the hamburger icon */
+    }
+}
+
+/* --- Add this to the BOTTOM of your style.css file --- */
+
+/* --- Page Transition Animations --- */
+
+/* 1. Set the initial state and the fade-in animation for every page load */
+body {
+    /* Start with the page invisible */
+    opacity: 0;
+    
+    /* Apply the fade-in animation */
+    animation: fadeIn 0.1s ease-in forwards;
+}
+
+/* 2. Define the keyframes for the animations */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* 3. Create a class that we can add with JavaScript to trigger the fade-out */
+body.fade-out {
+    animation: fadeOut 0.1s ease-out forwards;
+}
+
+/* --- Add this to the BOTTOM of your style.css file --- */
+
+/* --- Three.js Canvas Style --- */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1; /* This is CRUCIAL to place it behind your content */
+}
+
+/* You can now DELETE this old rule if you want */
+#particles-js {
+    /* ... old styles ... */
+}
+
+/* --- Add this to the BOTTOM of your style.css file --- */
+
+/* ======================= CREATIVE PRELOADER STYLES ======================= */
+
+/* 1. Main preloader container */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--dark-navy);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
+}
+
+.preloader-content {
+    text-align: center;
+}
+
+/* 2. Style the logo and the character animation */
+.preloader-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 8vw, 3.5rem); /* Responsive font size */
+    color: var(--electric-blue);
+}
+
+.preloader-logo .char {
+    opacity: 0;
+    animation: type-in 0.2s forwards;
+}
+
+/* Stagger the animation for each character using animation-delay */
+.preloader-logo .char:nth-child(1) { animation-delay: 0.1s; }
+.preloader-logo .char:nth-child(2) { animation-delay: 0.2s; }
+.preloader-logo .char:nth-child(3) { animation-delay: 0.3s; }
+.preloader-logo .char:nth-child(4) { animation-delay: 0.4s; }
+.preloader-logo .char:nth-child(5) { animation-delay: 0.5s; }
+.preloader-logo .char:nth-child(6) { animation-delay: 0.6s; }
+/* space */
+.preloader-logo .char:nth-child(8) { animation-delay: 0.8s; }
+.preloader-logo .char:nth-child(9) { animation-delay: 0.9s; }
+.preloader-logo .char:nth-child(10) { animation-delay: 1.0s; }
+
+
+/* 3. The glowing line that draws itself */
+.preloader-line {
+    height: 2px;
+    width: 0%; /* Start with no width */
+    background-color: var(--electric-blue);
+    margin: 15px auto;
+    border-radius: 2px;
+    box-shadow: 0 0 10px var(--electric-blue);
+    opacity: 0;
+    animation: draw-line 0.5s ease-out 1.2s forwards; /* Start after typing finishes */
+}
+
+/* 4. The university tagline that fades in */
+.preloader-tagline {
+    font-family: 'Lato', sans-serif;
+    color: var(--slate);
+    font-size: clamp(0.8rem, 3vw, 1rem);
+    opacity: 0;
+    animation: fade-in-up 0.6s ease-out 1.7s forwards; /* Start after line draws */
+}
+
+/* 5. Class to hide the preloader */
+.preloader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 6. Keyframe Animations */
+@keyframes type-in {
+    to { opacity: 1; }
+}
+
+@keyframes draw-line {
+    to {
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+@keyframes fade-in-up {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 4. The keyframes for the pulsing animation */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* --- Add this to the BOTTOM of your style.css file --- */
+
+/* --- New Footer Styles --- */
+footer {
+    background-color: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lightest-navy);
+    padding-top: 50px;
+    border-top: 1px solid var(--lightest-navy);
+    font-size: 0.9rem;
+    color: var(--slate);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap; /* Allows columns to wrap on smaller screens */
+    margin-bottom: 40px;
+    
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 10px; /* Ensures columns don't get too squished */
+}
+
+.footer-column h4 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--electric-blue);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.footer-column h4 i {
+    margin-right: 8px;
+}
+
+.footer-column p, .footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: var(--slate);
+    transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: var(--electric-blue);
+}
+
+.social-icons a {
+    color: var(--light-slate);
+    font-size: 1.0rem;
+    margin-right: 20px;
+}
+
+.footer-copyright {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--lightest-navy);
+}
+
+/* --- Fixed Logos --- */
+.fixed-logo {
+    position: fixed;
+    bottom: 15px;
+    z-index: 1000;
+}
+
+.fixed-logo.left {
+    left: 30px;
+}
+
+.fixed-logo.right {
+    right: 30px;
+}
+
+.fixed-logo img {
+    height: 90px; /* Adjust height as needed */
+    width: auto;
+    opacity: 0.8; /* Make them slightly transparent */
+    transition: opacity 0.3s ease;
+}
+
+.fixed-logo img:hover {
+    opacity: 1;
+}
+
+/* --- Add this to the BOTTOM of your style.css file --- */
+
+/* --- About Us Page - Mission Section Styles --- */
+.mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.mission-box {
+    padding: 20px;
+    border-left: 3px solid var(--electric-blue); /* Accent line */
+    background-color: var(--light-navy); /* Subtle background color */
+    border-radius: 0 5px 5px 0;
+}
+
+.mission-box h3 {
+    color: var(--electric-blue);
+    margin-bottom: 15px;
+}
+
+/* --- Add this to the BOTTOM of your style.css file --- */
+
+/* --- Events Page Header with Background Image --- */
+.event-header-bg {
+    background-image: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)), url('/images/event/group.jpeg'); /* REPLACE 'your-group-photo.jpg' with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    /* You might want to adjust padding if the image feels too large/small */
+    padding: 200px 0; 
+}
+
+.event-header-bg-1 {
+    background-image: linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)), url('/images/event/eureka.JPG'); /* REPLACE 'your-group-photo.jpg' with your image path */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    /* You might want to adjust padding if the image feels too large/small */
+    padding: 160px 0; 
+}
+
+/* Ensure text on top of the image is readable and centered */
+.event-header-bg .header-content-wrapper {
+    position: relative;
+    z-index: 2; /* Keep content above the background overlay */
+    text-align: center;
+    max-width: 800px; /* Constrain text width if desired */
+    margin: 0 auto;
+}
+
+.event-header-bg h1, .event-header-bg p {
+    color: var(--white); /* Ensure text is white for contrast */
+}
+
+
+/* --- Responsive adjustment for the mission grid on mobile --- */
+@media (max-width: 768px) {
+    .mission-grid {
+        grid-template-columns: 1fr; /* Stack columns on top of each other */
+        gap: 20px;
+    }
+}
+
+
+
+/* --- Responsive Adjustments for Footer --- */
+/* @media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .social-icons a {
+        margin: 0 10px;
+    }
+
+    .fixed-logo {
+        display: none; /* Optionally hide logos on small mobile to save space */
+    /* } */
+/* }  */
+
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .social-icons a {
+        margin: 0 10px;
+    }
+    
+    /* --- NEW RULES FOR MOBILE LOGOS --- */
+    .fixed-logo.left {
+        left: 10px; /* Reduce space from the edge */
+    }
+
+    .fixed-logo.right {
+        right: 10px; /* Reduce space from the edge */
+    }
+
+    .fixed-logo img {
+        height: 60px; /* Make the logos smaller */
+    }
+    /* --- END NEW RULES --- */
+    .event-header-bg {
+        /* Reduce the height of the header on mobile */
+        padding: 90px 0; 
+
+        /* This ensures the most central part of the photo is shown.
+           You can experiment with 'center top' if faces are being cut off. */
+        background-position: center center; 
+    }
+    .blog-post {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
